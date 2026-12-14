@@ -1,0 +1,115 @@
+:root {
+  color-scheme: dark;
+  --bg: #101218; --panel: #191d27; --panel2: #202635;
+  --text: #f3f5fa; --muted: #9ba5b8; --accent: #9b8cff;
+  --accent2: #c0b7ff; --good: #55d6a2; --bad: #ff7887;
+  --line: #303849;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% -15%, #292448 0, transparent 48%), var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 48px;
+  /* keep content clear of phone notches / home bar */
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+}
+.app { width: min(760px, 100%); min-width: 0; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-text { min-width: 0; }
+.logo { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 13px;
+  background: linear-gradient(135deg, #a89aff, #6d5ce7); color: #171326; font-weight: 900; }
+.eyebrow { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .13em; }
+h1 { font-size: clamp(21px, 4vw, 29px); margin: 2px 0 0; overflow-wrap: anywhere; }
+
+button, .file-label {
+  border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+  border-radius: 12px; padding: 10px 14px; min-height: 44px;
+  font: inherit; cursor: pointer; transition: .15s ease;
+  touch-action: manipulation; /* no double-tap zoom delay */
+}
+button:focus-visible, .file-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:active, .file-label:active { transform: scale(.97); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #171326; font-weight: 700; }
+button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+/* hover effects only on devices that actually hover (stops "sticky" hover on phones) */
+@media (hover: hover) {
+  button:not(:disabled):hover, .file-label:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .flashcard:hover { border-color: #7569bd; }
+}
+
+.toolbar { display: flex; align-items: center; gap: 9px; }
+.file-label { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+input[type=file] { display: none; }
+
+.stats { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; margin: 0 2px 10px; }
+.progress { height: 7px; background: #292f3d; border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg, #7969ef, #b5aaff); transition: width .2s; }
+
+.card-wrap { perspective: 1200px; }
+.flashcard {
+  min-height: 360px; position: relative; border: 1px solid #343d50; border-radius: 24px;
+  background: linear-gradient(145deg, #202635, #171b25); box-shadow: 0 22px 70px #0005;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 38px clamp(22px, 6vw, 58px); cursor: pointer; user-select: none;
+  -webkit-user-select: none; -webkit-touch-callout: none;
+  touch-action: pan-y; /* vertical scroll OK, horizontal swipes are ours */
+  transition: transform .2s, border-color .2s;
+}
+.card-label { position: absolute; top: 22px; left: 24px; color: var(--accent2); font-size: 12px;
+  text-transform: uppercase; letter-spacing: .15em; font-weight: 700; }
+.card-content { font-size: clamp(19px, 4vw, 29px); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hint { position: absolute; bottom: 20px; color: var(--muted); font-size: 13px; }
+
+.options { width: 100%; display: grid; gap: 10px; margin-top: 24px; text-align: left; }
+.option { width: 100%; text-align: left; background: #252d3c; border-color: #39445a; min-height: 48px;
+  overflow-wrap: anywhere; line-height: 1.4; }
+.option.correct { border-color: var(--good); background: #17352f; }
+.option.incorrect { border-color: var(--bad); background: #3b222b; }
+.option:disabled { opacity: 1; } /* keep answered options readable */
+
+.feedback { margin-top: 15px; color: var(--muted); font-size: 14px; min-height: 22px; overflow-wrap: anywhere; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; }
+.controls .middle { display: flex; gap: 9px; }
+.status { color: var(--muted); font-size: 13px; margin-top: 22px; text-align: center; }
+
+.empty { border: 1px dashed #48536a; border-radius: 20px; padding: 36px 24px; text-align: center; background: #171c27; }
+.empty h2 { margin: 0 0 8px; }
+.empty p { color: var(--muted); margin: 0 auto 18px; max-width: 460px; }
+.error { color: var(--bad); margin-top: 12px; font-size: 14px; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 520px) {
+  body { padding-top: 18px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  header { align-items: flex-start; flex-direction: column; margin-bottom: 20px; }
+  .toolbar { width: 100%; }
+  .file-label { flex: 1; justify-content: center; }
+  .flashcard { min-height: 340px; padding: 52px 18px 48px; border-radius: 20px; }
+  .card-label { left: 18px; top: 18px; }
+  .controls { flex-wrap: wrap; }
+  .controls > button { flex: 1; min-height: 50px; }
+  .controls .middle { order: 3; width: 100%; }
+  .controls .middle button { flex: 1; min-height: 50px; }
+}
+
+/* very short screens (phone in landscape) */
+@media (max-height: 480px) and (orientation: landscape) {
+  body { padding-top: 12px; }
+  header { margin-bottom: 12px; }
+  .flashcard { min-height: 240px; padding-top: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

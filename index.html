@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101218">
+  <title>JSON Flashcards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">F</div>
+        <div class="brand-text">
+          <div class="eyebrow">Your study space</div>
+          <h1 id="deckTitle">No deck loaded</h1>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="file-label" for="fileInput">＋ Load JSON</label>
+        <input id="fileInput" type="file" accept=".json,application/json">
+      </div>
+    </header>
+
+    <section id="studyArea" hidden>
+      <div class="stats">
+        <span id="position">Card 1 of 1</span>
+        <span id="progressText">0% reviewed</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <div class="card-wrap">
+        <article class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard. Tap to flip.">
+          <div class="card-label" id="sideLabel">Question</div>
+          <div class="card-content" id="cardContent"></div>
+          <div class="hint" id="cardHint"></div>
+        </article>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="controls">
+        <button id="prevBtn">← Previous</button>
+        <div class="middle">
+          <button id="flipBtn" class="primary">Reveal answer</button>
+          <button id="shuffleBtn">↝ Random</button>
+        </div>
+        <button id="nextBtn">Next →</button>
+      </div>
+      <div class="status" id="tip"></div>
+    </section>
+
+    <section class="empty" id="emptyState">
+      <h2>Ready when you are.</h2>
+      <p>Load a JSON file to start studying. Each card can contain a question, multiple-choice options, and an answer.</p>
+      <label class="file-label" for="fileInput">Choose a JSON file</label>
+      <div class="error" id="error" role="alert"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
